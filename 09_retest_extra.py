@@ -33,8 +33,8 @@ ROLES = {
     "Medical oncologist": "F4_persona_medical_oncologist",
     "Radiation oncologist": "F5_persona_radiation_oncologist",
 }
-HOME = {"Surgeon": "Surgery", "Medical oncologist": "Systemic Therapy",
-        "Radiation oncologist": "Local Therapy"}
+HOME = {"Surgeon": ["Surgery"], "Medical oncologist": ["Systemic Therapy"],
+        "Radiation oncologist": ["Local Therapy", "Multimodal Therapy"]}
 
 
 def parse_list(x):
@@ -109,12 +109,12 @@ tumour = by_group(TUMOUR_COL)
 
 home = pd.DataFrame([{
     "role": r,
-    "home_domain": HOME[r],
-    "n_home_cases": int((df["mdt_domain"] == HOME[r]).sum()),
-    "concordance_home_run1 %": round(100 * df.loc[df["mdt_domain"] == HOME[r], f"{r}_c1"].mean(), 1),
-    "concordance_home_run2 %": round(100 * df.loc[df["mdt_domain"] == HOME[r], f"{r}_c2"].mean(), 1),
-    "concordance_other_run1 %": round(100 * df.loc[df["mdt_domain"] != HOME[r], f"{r}_c1"].mean(), 1),
-    "concordance_other_run2 %": round(100 * df.loc[df["mdt_domain"] != HOME[r], f"{r}_c2"].mean(), 1),
+    "home_domain": " / ".join(HOME[r]),
+    "n_home_cases": int((df["mdt_domain"].isin(HOME[r])).sum()),
+    "concordance_home_run1 %": round(100 * df.loc[df["mdt_domain"].isin(HOME[r]), f"{r}_c1"].mean(), 1),
+    "concordance_home_run2 %": round(100 * df.loc[df["mdt_domain"].isin(HOME[r]), f"{r}_c2"].mean(), 1),
+    "concordance_other_run1 %": round(100 * df.loc[~df["mdt_domain"].isin(HOME[r]), f"{r}_c1"].mean(), 1),
+    "concordance_other_run2 %": round(100 * df.loc[~df["mdt_domain"].isin(HOME[r]), f"{r}_c2"].mean(), 1),
 } for r in ROLES])
 
 # ---------------------------------------------------------------- 4. profiles
