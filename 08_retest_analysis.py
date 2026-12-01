@@ -13,7 +13,7 @@ Pre-specified questions (fixed before looking at the run-2 results)
     C. Intra-role vs inter-role agreement. Criterion: if kappa(intra) - kappa(inter)
        is below 0.10, role differences are of the same order as the model's own
        run-to-run variability.
-        D. Equivalence between roles: paired difference in concordance, 90% CI
+    D. Equivalence between roles: paired difference in concordance, 90% CI
        (Newcombe method 10 for run 1 and run 2; case-level bootstrap for the
        per-case mean of both runs), flagged against +/-5, 10 and 15 points
        (the illustrative margins of Zhang's Matters Arising) and +/-7.5.
